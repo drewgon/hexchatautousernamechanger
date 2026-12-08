@@ -14,11 +14,10 @@ retry_interval = 60  # Time in seconds to wait before retrying nickname change
 def check_nickname(word, word_eol, userdata):
     """
     Responds to the 'nickname in use' server event (numeric 433).
-    If the desired nickname is in use, it sets a timer to retry after the specified interval.
+    The recurring monitor will retry after the specified interval.
     """
     if word[1] == "433":
         print(f"Nickname {desired_nickname} is in use. Trying again in {retry_interval} seconds.")
-        hexchat.command(f"timer {retry_interval} nick {desired_nickname}")
     return hexchat.EAT_NONE  # Continue processing other HexChat events
 
 def set_nickname(word, word_eol, userdata):
